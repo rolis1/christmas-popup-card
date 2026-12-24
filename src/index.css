@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Satisfy';
+  src: url('/fonts/satisfy.ttf');
+}
+
+@theme {
+  --font-satisfy: 'Satisfy';
+}
+
+@layer components {
+  .button-frame {
+    @apply hover:before:[--corner-length:100%] active:before:[--corner-length:100%];
+  }
+
+  .button-frame::before {
+    --corner-length: 1rem;
+    --corner-line: linear-gradient(currentColor, currentColor);
+    background:
+      var(--corner-line) top left / var(--corner-length) 2px,
+      var(--corner-line) top left / 2px var(--corner-length),
+      var(--corner-line) top right / var(--corner-length) 2px,
+      var(--corner-line) top right / 2px var(--corner-length),
+      var(--corner-line) bottom left / var(--corner-length) 2px,
+      var(--corner-line) bottom left / 2px var(--corner-length),
+      var(--corner-line) bottom right / var(--corner-length) 2px,
+      var(--corner-line) bottom right / 2px var(--corner-length);
+    @apply pointer-events-none absolute inset-0 bg-no-repeat transition-[background-size] duration-150 ease-in content-[''];
+  }
+}
+
+html,
+body,
+#root {
+  @apply fixed inset-0 touch-pan-y overflow-hidden overscroll-none bg-black;
+}

@@ -1,0 +1,1 @@
+export const AUTO_ADVANCE_DELAY_MS = 20_000

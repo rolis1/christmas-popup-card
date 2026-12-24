@@ -1,0 +1,305 @@
+.greeting {
+  --fir: #173f36;
+  --cream: #fbf0d9;
+  --ink: #233b31;
+  --berry: #943747;
+  --gold: #e9bb76;
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 18% 4%, #3f6651, transparent 52%),
+    repeating-linear-gradient(125deg, #ffffff06 0 1px, transparent 1px 10px),
+    #142f28;
+  font-family: Georgia, serif;
+}
+
+.greeting-layout {
+  display: grid;
+  align-content: center;
+  gap: 0.8rem;
+  min-height: 100%;
+  width: min(100%, 65rem);
+  margin-inline: auto;
+  padding: max(1.25rem, env(safe-area-inset-top)) clamp(1rem, 5vw, 3rem)
+    max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.greeting-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.75rem;
+  gap: 0.75rem;
+  font: 1.5rem 'Satisfy', Georgia, serif;
+}
+
+.greeting-sheet {
+  min-width: 0;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid #f5d7a1;
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 75% 16%, #fff8e9, transparent 64%), var(--cream);
+  box-shadow: 0 1.5rem 4rem #0a241b80, inset 0 0 0 5px #b38d5429;
+  color: var(--ink);
+  text-align: center;
+  animation: greeting-appear 320ms ease-out both;
+}
+
+.greeting-sheet--welcome {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(1rem, 5vw, 3rem);
+  text-align: left;
+}
+
+.greeting-sheet h1 {
+  margin: 0;
+  font-size: clamp(2.15rem, 6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.greeting-sheet h1:focus { outline: none; }
+
+.greeting-intro h1 span {
+  display: block;
+  margin-top: 0.15em;
+  color: var(--berry);
+  font: 1em/1 'Satisfy', Georgia, serif;
+}
+
+.greeting-copy {
+  margin: 1rem 0 1.5rem;
+  color: #405447;
+  font: 1rem/1.6 system-ui, sans-serif;
+  text-wrap: pretty;
+}
+
+.greeting-primary,
+.greeting-back {
+  min-height: 2.75rem;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  font: 600 0.9rem/1.25 system-ui, sans-serif;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.greeting-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--fir);
+  color: #fff4df;
+}
+
+.greeting-primary:hover { background-color: #28594a; }
+
+.greeting-back {
+  border: 1px solid #f6e2b66b;
+  background-color: #173f36;
+  color: #fff4df;
+}
+
+.greeting-back:hover { background-color: #28594a; }
+
+.greeting-back--card {
+  position: fixed;
+  z-index: 30;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+}
+
+.greeting-music {
+  position: fixed;
+  z-index: 30;
+  right: max(0.75rem, env(safe-area-inset-right));
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.greeting-music--card {
+  top: calc(max(0.75rem, env(safe-area-inset-top)) + 3.25rem);
+  bottom: auto;
+}
+
+.greeting-music ~ .greeting .greeting-layout {
+  padding-bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 3.25rem);
+}
+
+.greeting-card-loading {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  background: #142f28;
+  color: #fff4df;
+}
+
+.greeting button:focus-visible,
+.greeting-back--card:focus-visible {
+  outline: 2px solid #b4513f;
+  outline-offset: 4px;
+}
+
+.greeting-back:focus-visible { outline: 2px solid #f8d588; outline-offset: 4px; }
+
+.greeting-cover-art {
+  display: grid;
+  min-height: 18rem;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 48% 48% 1rem 1rem;
+  padding: 2rem;
+  background:
+    radial-gradient(circle, #f8d588a8 0 1px, transparent 2px) 0 0 / 23px 23px,
+    radial-gradient(ellipse at 50% 67%, #3a6653, #193f33 68%);
+}
+
+.greeting-envelope {
+  display: block;
+  position: relative;
+  width: min(100%, 13rem);
+  aspect-ratio: 1.52;
+  border-radius: 0.35rem;
+  background: #b85a59;
+  box-shadow: 0 1rem 2rem #0e211a52;
+  transform: rotate(-9deg);
+}
+
+.greeting-envelope-paper,
+.greeting-envelope-flap {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.greeting-envelope-paper {
+  background: linear-gradient(32deg, #c36560, #e0a07f);
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+}
+
+.greeting-envelope-flap {
+  background: linear-gradient(150deg, #f2c59d, #c57265);
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+}
+
+.greeting-envelope-seal {
+  position: absolute;
+  top: 51%;
+  left: 50%;
+  display: grid;
+  width: 25%;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 3px double #eab68d;
+  border-radius: 50%;
+  background: #8f3441;
+  color: #ffe2a8;
+  font-size: clamp(1rem, 3vw, 2rem);
+  transform: translate(-50%, -50%);
+}
+
+.greeting-wishes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.4rem, 2vw, 1rem);
+  margin-top: 1.5rem;
+}
+
+.greeting-wish {
+  display: grid;
+  width: 100%;
+  min-height: 6.5rem;
+  place-items: center;
+  align-content: center;
+  gap: 0.85rem;
+  cursor: pointer;
+  border: 1px solid #c29d66;
+  border-radius: 0.8rem;
+  padding: 0.65rem 0.3rem;
+  background-color: #f5e4c5;
+  color: var(--ink);
+  font: 650 clamp(0.8rem, 2.2vw, 1rem)/1.25 system-ui, sans-serif;
+  transition: background-color 180ms ease;
+}
+
+.greeting-wish:hover,
+.greeting-wish[aria-pressed='true'] { background-color: #eed09a; }
+
+.greeting-primary:active { transform: scale(0.97); }
+
+.greeting-next { margin-top: 1.25rem; }
+
+.greeting-star {
+  width: 2.6rem;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0, 64% 33%, 100% 38%, 74% 63%, 80% 100%, 50% 81%, 20% 100%, 26% 63%, 0 38%, 36% 33%);
+  background: linear-gradient(135deg, #e5a74c, #8e4920);
+}
+
+.greeting-wish-message {
+  min-height: 4em;
+  max-width: 38rem;
+  margin: 1rem auto 0;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.greeting-wish-message p { animation: greeting-appear 320ms ease-out both; }
+
+.greeting-letter-open {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin: 1.5rem auto 0;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  border: 1px solid #c29d66;
+  border-radius: 0.8rem;
+  background-color: #f5e4c5;
+  font: 650 1rem/1.25 system-ui, sans-serif;
+  transition: background-color 180ms ease;
+}
+
+.greeting-letter-open:hover { background-color: #eed09a; }
+
+.greeting-letter-open .greeting-envelope { width: 8rem; }
+
+.greeting-letter {
+  width: min(100%, 36rem);
+  margin: 1.5rem auto 0;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: clamp(1.05rem, 2.5vw, 1.23rem);
+  line-height: 1.65;
+  animation: greeting-appear 320ms ease-out both;
+}
+
+@keyframes greeting-appear {
+  from { opacity: 0; transform: translateY(0.5rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 40rem) {
+  .greeting-sheet--welcome {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .greeting-cover-art {
+    grid-row: 1;
+    min-height: 10rem;
+    padding: 1rem;
+  }
+
+  .greeting-cover-art .greeting-envelope { width: 9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .greeting-sheet, .greeting-letter, .greeting-wish-message p { animation: none; }
+  .greeting button, .greeting-wish { transition: none; }
+}
